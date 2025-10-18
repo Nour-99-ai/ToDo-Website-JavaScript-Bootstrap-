@@ -1,0 +1,234 @@
+/* Global Styles */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: #c1cab3;
+  color: #444;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.4s ease;
+  padding-top: 65px; /* space for fixed navbar */
+}
+
+#todo {
+  scroll-margin-top: 65px; /* prevent navbar overlap */
+}
+
+/* Navbar (Pastel Theme) */
+.pastel-nav {
+  background-color: #D7A49A;
+  color: #fff;
+  padding: 0.8rem 0;
+}
+
+.pastel-nav .nav-link {
+  color: #fff;
+}
+
+/* Hero Section */
+.hero {
+  background-color: #F4EEED;
+  color: #444;
+}
+
+/* Buttons inside hero and add-task button */
+.hero .btn-primary,
+.btn-add {
+  border: none;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.hero .btn-primary {
+  background-color: #B7C4A5;
+}
+
+.hero .btn-primary:hover {
+  background-color: #D7A49A;
+  color: #444;
+}
+
+.btn-add {
+  background-color: #D7A49A;
+}
+
+.btn-add:hover {
+  background-color: #F4EEED;
+  color: #444;
+}
+
+/* Task Input Section */
+.task-input-group {
+  justify-content: center;
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.task-input-group input {
+  height: 40px;
+  flex: 1;
+  max-width: 400px;
+}
+
+.task-input-group .btn-add {
+  margin-left: 8px;
+  padding: 0 16px;
+}
+
+/* Task List Styling */
+#taskList {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.list-group-item {
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 1;
+  transition: color 0.5s ease, opacity 0.5s ease,
+              text-decoration 0.5s ease, transform 0.3s ease,
+              background-color 0.3s ease;
+}
+
+.list-group-item:hover {
+  transform: scale(1.01);
+}
+
+/* Completed Task */
+.list-group-item.completed {
+  text-decoration: line-through;
+  color: #999;
+  opacity: 0.7;
+}
+
+/* Footer */
+.footer {
+  background-color: #D7A49A;
+  color: #fff;
+  margin-top: auto;
+}
+
+.contact-email i {
+  color: #D7A49A;
+  transition: color 0.3s;
+}
+
+.social-icons i {
+  margin: 0 8px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social-icons i:hover {
+  color: #000000;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.theme-toggle:hover {
+  background-color: #ffffff;
+  color: rgb(99, 96, 96);
+}
+
+/* Alert Message (Invalid Input) */
+#alert {
+  max-width: 500px;
+  margin: 8px auto 16px auto; 
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.95rem;
+  background-color: #ffffff; 
+  color: #444; 
+  border: 1px solid #ccc; 
+}
+
+#alert.d-none {
+  display: none;
+}
+
+/* Empty Task Message */
+#taskList .no-tasks {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  justify-content: center;
+  display: flex;
+}
+
+/* Animations for Tasks */
+.list-group-item.adding {
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: slideDown 0.5s forwards;
+}
+
+@keyframes slideDown {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.list-group-item.removing {
+  animation: slideRight 0.5s forwards;
+}
+
+@keyframes slideRight {
+  to { opacity: 0; transform: translateX(100%); }
+}
+
+.list-group-item.completing {
+  animation: completeAnim 0.3s forwards;
+}
+
+@keyframes completeAnim {
+  0% { transform: scale(1); background-color: transparent; }
+  50% { transform: scale(1.05); background-color: rgba(180, 215, 160, 0.3); }
+  100% { transform: scale(1); background-color: transparent; }
+}
+
+/* Professional Theme */
+body.professional-theme {
+  background-color: #d7c4b8;
+  color: #222;
+}
+
+body.professional-theme .pastel-nav { background-color: #3D5361; }
+body.professional-theme .pastel-nav .nav-link { color: #f8f9fa; }
+body.professional-theme .hero { background-color: #F5F0ED; }
+body.professional-theme .hero .btn-primary { background-color: #d7c4b8; color: #fff; }
+body.professional-theme .hero .btn-primary:hover { background-color: #3D5361; color: #fff; }
+body.professional-theme .btn-add { background-color: #3D5361; }
+body.professional-theme .btn-add:hover { background-color: #F5F0ED; }
+body.professional-theme .footer { background-color: #3D5361; color: #f8f9fa; }
+body.professional-theme .contact-email i { color: #343a40; }
+
+/* Dark Mode Theme */
+body.dark-mode { background-color: #121212; color: #f1f1f1; }
+body.dark-mode .pastel-nav { background-color: #1f1f1f; }
+body.dark-mode .pastel-nav .nav-link { color: #f1f1f1; }
+body.dark-mode .btn-add,
+body.dark-mode .hero .btn-primary { background-color: #333; color: #fff; }
+body.dark-mode .btn-add:hover,
+body.dark-mode .hero .btn-primary:hover { background-color: #555; }
+body.dark-mode .list-group-item { background-color: #1f1f1f; color: #f1f1f1; }
+body.dark-mode .list-group-item.completed { color: #888; }
+body.dark-mode .footer { background-color: #1f1f1f; color: #f1f1f1; }
+body.dark-mode .social-icons i { color: #f1f1f1; }
